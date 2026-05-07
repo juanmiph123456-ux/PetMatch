@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PetMatch AI | Tu mascota ideal con Inteligencia Artificial</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Font Awesome para iconos modernos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header con logo y modo oscuro -->
+        <header class="glass-header">
+            <div class="logo-area">
+                <i class="fas fa-paw logo-icon"></i>
+                <h1>PetMatch <span class="ai-highlight">AI</span></h1>
+            </div>
+            <button id="darkModeToggle" class="dark-toggle glassmorph-btn"><i class="fas fa-moon"></i> <span>Modo</span></button>
+        </header>
+
+        <main class="main-content">
+            <!-- SECCIÓN HERO (Pantalla principal) -->
+            <section id="heroSection" class="hero-section fade-in">
+                <div class="hero-card glass-card">
+                    <div class="hero-text">
+                        <h2>La <span class="gradient-text">inteligencia artificial</span> que entiende tu esencia</h2>
+                        <p class="tagline">Responde 7 preguntas y descubre qué mascota hará match perfecto con tu personalidad y estilo de vida.</p>
+                        <button id="startTestBtn" class="cta-button pulse-glow"><i class="fas fa-brain"></i> Descubrir mi mascota ideal</button>
+                    </div>
+                    <div class="hero-illustration">
+                        <div class="floating-pets">
+                            <i class="fas fa-dog"></i>
+                            <i class="fas fa-cat"></i>
+                            <i class="fas fa-paw"></i>
+                            <i class="fas fa-rabbit"></i>
+                        </div>
+                        <div class="ai-badge"><i class="fas fa-microchip"></i> AI Matching</div>
+                    </div>
+                </div>
+                <!-- Mascotas populares preview -->
+                <div class="popular-pets">
+                    <h3><i class="fas fa-fire"></i> Mascotas populares</h3>
+                    <div class="pet-cards-row">
+                        <div class="mini-pet-card"><i class="fas fa-dog"></i> Golden</div>
+                        <div class="mini-pet-card"><i class="fas fa-cat"></i> Persa</div>
+                        <div class="mini-pet-card"><i class="fas fa-dog"></i> Border</div>
+                        <div class="mini-pet-card"><i class="fas fa-dog"></i> Bulldog</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN TEST INTERACTIVO (oculta al inicio) -->
+            <section id="testSection" class="test-section hidden">
+                <div class="glass-card test-card">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="testProgress"></div>
+                        <span class="progress-text" id="progressText">Pregunta 1 / 7</span>
+                    </div>
+                    <div id="questionContainer" class="question-area">
+                        <!-- dinámico JS -->
+                    </div>
+                    <div class="test-nav">
+                        <button id="prevBtn" class="secondary-btn" disabled><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button id="nextBtn" class="primary-btn">Siguiente <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN RESULTADOS + IA (oculta) -->
+            <section id="resultSection" class="result-section hidden">
+                <div class="loading-overlay" id="loadingAnalysis">
+                    <div class="loader-container">
+                        <div class="neural-loader"></div>
+                        <p>Analizando personalidad con IA <span class="dot-animation">...</span></p>
+                    </div>
+                </div>
+                <div id="resultContent" class="result-content hidden-glass">
+                    <div class="result-header">
+                        <h2><i class="fas fa-star-of-life"></i> Tu compañero ideal</h2>
+                        <div class="match-card glass-card" id="matchDisplay">
+                            <!-- dinámico -->
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="repeatTestBtn" class="secondary-btn"><i class="fas fa-redo-alt"></i> Repetir test</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPARADOR DE MASCOTAS (siempre visible) -->
+            <section class="comparator-section glass-card">
+                <h3><i class="fas fa-chart-line"></i> Comparador inteligente de razas</h3>
+                <div class="comparator-grid">
+                    <div class="select-pet">
+                        <label>Mascota A</label>
+                        <select id="comparePetA" class="modern-select"></select>
+                        <div class="stats-bars" id="statsA"></div>
+                    </div>
+                    <div class="vs-icon"><i class="fas fa-hand-peace"></i> VS</div>
+                    <div class="select-pet">
+                        <label>Mascota B</label>
+                        <select id="comparePetB" class="modern-select"></select>
+                        <div class="stats-bars" id="statsB"></div>
+                    </div>
+                </div>
+                <div class="comparison-chart" id="comparisonChart">
+                    <!-- barras comparativas avanzadas -->
+                </div>
+            </section>
+
+            <!-- CONSEJOS PERSONALIZADOS (generados automáticamente) -->
+            <section id="tipsSection" class="tips-section glass-card">
+                <h3><i class="fas fa-lightbulb"></i> Consejos PetMatch AI</h3>
+                <div id="dynamicTips" class="tips-content">
+                    <p><i class="fas fa-robot"></i> Completa el test para recibir recomendaciones a tu medida.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="glass-footer">
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>© 2025 PetMatch AI — Innovación en adopción consciente · info@petmatch.ai</p>
+            <div class="footer-badge"><i class="fas fa-heart"></i> Matching emocional con IA</div>
+        </footer>
+    </div>
+
+    <script>
+        // ------------------- BASE DE DATOS DE MASCOTAS (RAZAS) -------------------
+        const mascotasDB = [
+            { id: 0, nombre: "Golden Retriever", tipo: "Perro", imagen: "🐕‍🦺", energia: 8, sociabilidad: 9, espacio: 7, independencia: 4, tiempoLibre: 7, responsabilidad: 7, cuidados: "Cepillado semanal, mucho ejercicio y amor", costoMensual: "$120 USD", espacioRecomendado: "Casa con jardín", nivelEnergia: "Alta" },
+            { id: 1, nombre: "Bulldog Francés", tipo: "Perro", imagen: "🐶", energia: 4, sociabilidad: 7, espacio: 5, independencia: 5, tiempoLibre: 5, responsabilidad: 5, cuidados: "Limpieza de pliegues, paseos moderados", costoMensual: "$90 USD", espacioRecomendado: "Apartamento", nivelEnergia: "Moderada" },
+            { id: 2, nombre: "Border Collie", tipo: "Perro", imagen: "🐕", energia: 10, sociabilidad: 6, espacio: 8, independencia: 6, tiempoLibre: 9, responsabilidad: 8, cuidados: "Estimulación mental diaria, mucho deporte", costoMensual: "$140 USD", espacioRecomendado: "Casa grande/rural", nivelEnergia: "Muy Alta" },
+            { id: 3, nombre: "Gato Persa", tipo: "Gato", imagen: "🐈", energia: 3, sociabilidad: 4, espacio: 4, independencia: 8, tiempoLibre: 3, responsabilidad: 4, cuidados: "Cepillado diario, ambiente tranquilo", costoMensual: "$70 USD", espacioRecomendado: "Apartamento", nivelEnergia: "Baja" },
+            { id: 4, nombre: "Caniche Toy", tipo: "Perro", imagen: "🐩", energia: 6, sociabilidad: 7, espacio: 4, independencia: 5, tiempoLibre: 5, responsabilidad: 4, cuidados: "Corte regular, juegos en interiores", costoMensual: "$100 USD", espacioRecomendado: "Apartamento/Casa pequeña", nivelEnergia: "Moderada" },
+            { id: 5, nombre: "Husky Siberiano", tipo: "Perro", imagen: "🐺", energia: 9, sociabilidad: 6, espacio: 8, independencia: 7, tiempoLibre: 8, responsabilidad: 7, cuidados: "Mucho ejercicio, pelaje denso", costoMensual: "$150 USD", espacioRecomendado: "Casa con patio", nivelEnergia: "Alta" }
+        ];
+
+        // ------------------- PREGUNTAS Y DIMENSIONES -------------------
+        const preguntas = [
+            { texto: "¿Eres introvertido o extrovertido?", dimension: "sociabilidad", opciones: [{ text: "Introvertido", valor: 2 }, { text: "Ambos / Equilibrado", valor: 6 }, { text: "Extrovertido", valor: 9 }] },
+            { texto: "¿Cuánto tiempo libre tienes para tu mascota?", dimension: "tiempoLibre", opciones: [{ text: "Poco (menos de 2h)", valor: 2 }, { text: "Moderado (2-4h)", valor: 5 }, { text: "Mucho (+4h)", valor: 9 }] },
+            { texto: "¿Prefieres tranquilidad o aventura?", dimension: "energia", opciones: [{ text: "Tranquilidad", valor: 2 }, { text: "Un poco de ambos", valor: 5 }, { text: "Aventura", valor: 9 }] },
+            { texto: "¿Dónde vives?", dimension: "espacio", opciones: [{ text: "Apartamento pequeño", valor: 3 }, { text: "Apartamento grande / Loft", valor: 5 }, { text: "Casa con jardín/patio", valor: 9 }] },
+            { texto: "¿Qué tan activo eres físicamente?", dimension: "energia", opciones: [{ text: "Sedentario", valor: 2 }, { text: "Activo", valor: 6 }, { text: "Muy activo (deporte)", valor: 10 }] },
+            { texto: "¿Quieres una mascota independiente o cariñosa?", dimension: "independencia", opciones: [{ text: "Independiente", valor: 9 }, { text: "Equilibrado", valor: 5 }, { text: "Muy cariñoso", valor: 2 }] },
+            { texto: "Nivel de responsabilidad que puedes asumir", dimension: "responsabilidad", opciones: [{ text: "Baja", valor: 2 }, { text: "Media", valor: 5 }, { text: "Alta", valor: 9 }] }
+        ];
+
+        let respuestasUsuario = [];   // guarda objetos {dimension, valor}
+        let currentQuestionIndex = 0;
+        let testActive = false;
+
+        // Elementos DOM
+        const heroSection = document.getElementById('heroSection');
+        const testSection = document.getElementById('testSection');
+        const resultSection = document.getElementById('resultSection');
+        const startBtn = document.getElementById('startTestBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const repeatTestBtn = document.getElementById('repeatTestBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const testProgress = document.getElementById('testProgress');
+        const progressText = document.getElementById('progressText');
+        const loadingDiv = document.getElementById('loadingAnalysis');
+        const resultContentDiv = document.getElementById('resultContent');
+        const dynamicTipsDiv = document.getElementById('dynamicTips');
+        const comparePetA = document.getElementById('comparePetA');
+        const comparePetB = document.getElementById('comparePetB');
+        const statsA = document.getElementById('statsA');
+        const statsB = document.getElementById('statsB');
+        const comparisonChart = document.getElementById('comparisonChart');
+
+        // Helper: renderizar pregunta actual
+        function renderCurrentQuestion() {
+            const q = preguntas[currentQuestionIndex];
+            let html = `<div class="question-title"><i class="fas fa-question-circle"></i> ${q.texto}</div><div class="options-grid">`;
+            q.opciones.forEach((opt, idx) => {
+                const isSelected = (respuestasUsuario[currentQuestionIndex] && respuestasUsuario[currentQuestionIndex].valor === opt.valor);
+                html += `<button class="option-btn ${isSelected ? 'selected-option' : ''}" data-value="${opt.valor}" data-dim="${q.dimension}">${opt.text}</button>`;
+            });
+            html += `</div>`;
+            questionContainer.innerHTML = html;
+            // Agregar eventos a las opciones
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const valor = parseInt(btn.dataset.value);
+                    const dim = btn.dataset.dim;
+                    respuestasUsuario[currentQuestionIndex] = { dimension: dim, valor: valor };
+                    // Actualizar estilo visual
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected-option'));
+                    btn.classList.add('selected-option');
+                    // Habilitar botón siguiente automáticamente
+                    nextBtn.disabled = false;
+                });
+            });
+            // Actualizar progreso
+            const answeredCount = respuestasUsuario.filter(r => r !== undefined).length;
+            const progressPercent = (answeredCount / preguntas.length) * 100;
+            testProgress.style.width = `${progressPercent}%`;
+            progressText.innerText = `Pregunta ${currentQuestionIndex+1} / ${preguntas.length}`;
+            // Control Prev/Next
+            prevBtn.disabled = (currentQuestionIndex === 0);
+            if (respuestasUsuario[currentQuestionIndex]) nextBtn.disabled = false;
+            else nextBtn.disabled = true;
+        }
+
+        function showTest() {
+            heroSection.classList.add('hidden');
+            testSection.classList.remove('hidden');
+            resultSection.classList.add('hidden');
+            resultContentDiv.classList.add('hidden-glass');
+            loadingDiv.style.display = 'none';
+            if (!testActive) {
+                respuestasUsuario = [];
+                currentQuestionIndex = 0;
+                testActive = true;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+        }
+
+        // Calcular perfil final y compatibilidad
+        function calcularPerfilUsuario() {
+            let perfil = { sociabilidad: 5, energia: 5, espacio: 5, independencia: 5, tiempoLibre: 5, responsabilidad: 5 };
+            // Acumular respuestas (puede haber más de una por dimensión, promediar)
+            let sums = { sociabilidad: 0, energia: 0, espacio: 0, independencia: 0, tiempoLibre: 0, responsabilidad: 0 };
+            let counts = { sociabilidad: 0, energia: 0, espacio: 0, independencia: 0, tiempoLibre: 0, responsabilidad: 0 };
+            respuestasUsuario.forEach(res => {
+                if (res && res.dimension && res.valor) {
+                    sums[res.dimension] += res.valor;
+                    counts[res.dimension]++;
+                }
+            });
+            for (let dim in sums) {
+                if (counts[dim] > 0) perfil[dim] = sums[dim] / counts[dim];
+                else perfil[dim] = 5; // default neutro
+            }
+            return perfil;
+        }
+
+        function getMatchWithMascotas(perfil) {
+            let matches = mascotasDB.map(m => {
+                let diff = 0;
+                diff += Math.abs(perfil.sociabilidad - m.sociabilidad);
+                diff += Math.abs(perfil.energia - m.energia);
+                diff += Math.abs(perfil.espacio - m.espacio);
+                diff += Math.abs(perfil.independencia - m.independencia);
+                diff += Math.abs(perfil.tiempoLibre - m.tiempoLibre);
+                diff += Math.abs(perfil.responsabilidad - m.responsabilidad);
+                let maxDiff = 6 * 10; //60
+                let compatibilidad = Math.max(0, Math.min(100, 100 - (diff / maxDiff) * 100));
+                return { ...m, compatibilidad: Math.round(compatibilidad) };
+            });
+            matches.sort((a,b) => b.compatibilidad - a.compatibilidad);
+            return matches;
+        }
+
+        // Mostrar resultados con animación
+        function simulateAIAndShowResults() {
+            loadingDiv.style.display = 'flex';
+            resultContentDiv.classList.add('hidden-glass');
+            resultSection.classList.remove('hidden');
+            setTimeout(() => {
+                const perfil = calcularPerfilUsuario();
+                const ranking = getMatchWithMascotas(perfil);
+                const bestMatch = ranking[0];
+                // Mostrar resultado mejor match
+                const matchHtml = `
+                    <div class="match-detail">
+                        <div class="match-icon">${bestMatch.imagen}</div>
+                        <div class="match-info">
+                            <h3>${bestMatch.nombre} <span class="badge-tipo">${bestMatch.tipo}</span></h3>
+                            <div class="compat-circle"><span>${bestMatch.compatibilidad}%</span> Compatibilidad</div>
+                            <p><i class="fas fa-heartbeat"></i> <strong>¿Por qué?</strong> Basado en tu energía (${Math.round(perfil.energia)}/10) y estilo de vida.</p>
+                            <div class="care-box"><i class="fas fa-shield-alt"></i> Cuidados: ${bestMatch.cuidados}</div>
+                            <div class="stats-row"><span><i class="fas fa-bolt"></i> Energía: ${bestMatch.nivelEnergia}</span> <span><i class="fas fa-home"></i> Espacio: ${bestMatch.espacioRecomendado}</span> <span><i class="fas fa-dollar-sign"></i> Costo mensual: ${bestMatch.costoMensual}</span></div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('matchDisplay').innerHTML = matchHtml;
+                loadingDiv.style.display = 'none';
+                resultContentDiv.classList.remove('hidden-glass');
+                // Generar consejos personalizados según perfil
+                generarConsejosPersonalizados(perfil, bestMatch);
+                // Actualizar comparador y consejos dinámicos
+                actualizarComparador();
+                renderComparisonChart();
+                testActive = false;
+            }, 2000);
+        }
+
+        function generarConsejosPersonalizados(perfil, mascota) {
+            let tips = `<div class="tip-card"><i class="fas fa-robot"></i> <strong>Análisis PetMatch AI:</strong><br>`;
+            if (perfil.energia > 7) tips += `• Tienes alta energía: juegos de agilidad y caminatas largas son ideales. ✅<br>`;
+            else if (perfil.energia < 4) tips += `• Prefieres tranquilidad: asegura espacios de descanso y rutinas relajadas para ${mascota.nombre}.<br>`;
+            if (perfil.independencia > 7) tips += `• Valoras la independencia: respeta el espacio de tu mascota y enriquece su entorno con juguetes interactivos.<br>`;
+            if (perfil.sociabilidad > 7) tips += `• Eres social: organiza visitas a parques de mascotas, fortalecerá el vínculo.<br>`;
+            tips += `• Consejo estrella: ${mascota.cuidados.split('.')[0]} — indispensable para su felicidad. 🐾</div>`;
+            dynamicTipsDiv.innerHTML = tips;
+        }
+
+        // Llenar selects del comparador y barras
+        function actualizarComparador() {
+            comparePetA.innerHTML = '';
+            comparePetB.innerHTML = '';
+            mascotasDB.forEach(m => {
+                let optA = document.createElement('option');
+                optA.value = m.id;
+                optA.textContent = m.nombre;
+                let optB = document.createElement('option');
+                optB.value = m.id;
+                optB.textContent = m.nombre;
+                comparePetA.appendChild(optA);
+                comparePetB.appendChild(optB);
+            });
+            comparePetA.value = 0;
+            comparePetB.value = 1;
+            actualizarEstadisticas(comparePetA.value, statsA);
+            actualizarEstadisticas(comparePetB.value, statsB);
+            comparePetA.addEventListener('change', () => actualizarEstadisticas(comparePetA.value, statsA));
+            comparePetB.addEventListener('change', () => actualizarEstadisticas(comparePetB.value, statsB));
+            comparePetA.addEventListener('change', () => renderComparisonChart());
+            comparePetB.addEventListener('change', () => renderComparisonChart());
+        }
+
+        function actualizarEstadisticas(mascotaId, statsContainer) {
+            const m = mascotasDB.find(p => p.id == mascotaId);
+            if (!m) return;
+            statsContainer.innerHTML = `
+                <div class="stat-item"><span>Energía</span><div class="bar-bg"><div class="bar-fill" style="width: ${m.energia*10}%"></div></div></div>
+                <div class="stat-item"><span>Social</span><div class="bar-bg"><div class="bar-fill" style="width: ${m.sociabilidad*10}%"></div></div></div>
+                <div class="stat-item"><span>Espacio</span><div class="bar-bg"><div class="bar-fill" style="width: ${m.espacio*10}%"></div></div></div>
+                <div class="stat-item"><span>Independencia</span><div class="bar-bg"><div class="bar-fill" style="width: ${m.independencia*10}%"></div></div></div>
+            `;
+        }
+
+        function renderComparisonChart() {
+            const petA = mascotasDB.find(p => p.id == comparePetA.value);
+            const petB = mascotasDB.find(p => p.id == comparePetB.value);
+            if (!petA || !petB) return;
+            let html = `<div class="dual-bars"><div><h4><i class="fas fa-dog"></i> ${petA.nombre}</h4><canvas id="radarCanvasA" width="200" height="200"></canvas></div>
+                        <div><h4><i class="fas fa-cat"></i> ${petB.nombre}</h4><canvas id="radarCanvasB" width="200" height="200"></canvas></div></div>`;
+            comparisonChart.innerHTML = html;
+            // dibujar gráficos simples tipo tarta / barras circulares de atributos con canvas
+            drawSimpleRadar('radarCanvasA', petA);
+            drawSimpleRadar('radarCanvasB', petB);
+        }
+
+        function drawSimpleRadar(canvasId, pet) {
+            const canvas = document.getElementById(canvasId);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0,0,w,h);
+            ctx.beginPath();
+            ctx.arc(w/2, h/2, 70, 0, 2*Math.PI);
+            ctx.fillStyle = '#0a0f2e30';
+            ctx.fill();
+            const valores = [pet.energia, pet.sociabilidad, pet.espacio, pet.independencia, pet.tiempoLibre];
+            const angulos = [0, 72, 144, 216, 288].map(a => a * Math.PI/180);
+            ctx.beginPath();
+            for(let i=0; i<valores.length; i++){
+                let radio = (valores[i]/10) * 70;
+                let x = w/2 + radio * Math.cos(angulos[i]);
+                let y = h/2 + radio * Math.sin(angulos[i]);
+                if(i===0) ctx.moveTo(x,y);
+                else ctx.lineTo(x,y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = '#6c63ff80';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        // Finalizar test, recolectar respuestas
+        function finalizarTest() {
+            if (respuestasUsuario.length < preguntas.length || respuestasUsuario.some(r => r === undefined)) {
+                alert("Por favor responde todas las preguntas para obtener un match perfecto.");
+                return;
+            }
+            simulateAIAndShowResults();
+            testSection.classList.add('hidden');
+        }
+
+        // Eventos navegación test
+        nextBtn.addEventListener('click', () => {
+            if (!respuestasUsuario[currentQuestionIndex]) {
+                alert("Selecciona una opción antes de continuar");
+                return;
+            }
+            if (currentQuestionIndex + 1 < preguntas.length) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            } else {
+                finalizarTest();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderCurrentQuestion();
+            }
+        });
+
+        startBtn.addEventListener('click', () => {
+            respuestasUsuario = [];
+            currentQuestionIndex = 0;
+            testActive = true;
+            showTest();
+        });
+
+        repeatTestBtn.addEventListener('click', () => {
+            heroSection.classList.remove('hidden');
+            testSection.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            respuestasUsuario = [];
+            currentQuestionIndex = 0;
+            testActive = false;
+            dynamicTipsDiv.innerHTML = '<p><i class="fas fa-robot"></i> Completa el test para recibir consejos a tu medida 🐾</p>';
+        });
+
+        // Modo oscuro
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            darkToggle.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i> <span>Claro</span>' : '<i class="fas fa-moon"></i> <span>Modo</span>';
+        });
+
+        // Inicializar comparador
+        actualizarComparador();
+        renderComparisonChart();
+    </script>
+</body>
+</html>
